@@ -1,0 +1,114 @@
++:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #eef3f8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+
+.site-header {
+  background: #10233f;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header h1 { margin: 0; font-size: 1.7rem; }
+.site-header p { margin: 4px 0 0; opacity: 0.8; }
+.site-header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.container { width: min(1200px, 92%); margin: 24px auto 50px; }
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+button.active { background: #0d8a67; }
+button.secondary { background: #667085; }
+button.danger { background: #b42318; }
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #10233f, #1769aa);
+}
+.login-card { width: min(420px, 100%); }
+.login-card input { width: 100%; margin: 6px 0 16px; }
+
+input, select {
+  width: 100%;
+  border: 1px solid #c8d0da;
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: white;
+}
+
+.airport-selector {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 420px);
+  align-items: center;
+  gap: 20px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
+th { background: #f7f9fc; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.form-grid label { display: grid; gap: 6px; font-weight: 600; }
+.button-row { display: flex; gap: 8px; }
+.button-row.wrap { flex-wrap: wrap; }
+.actions { display: flex; gap: 6px; }
+.error { color: #b42318; font-weight: 600; }
+
+@media (max-width: 850px) {
+  .site-header, .airport-selector { grid-template-columns: 1fr; display: grid; }
+  .two-column, .form-grid { grid-template-columns: 1fr; }
+}
+
+.info-message {
+  background: #e8f1fb;
+  border: 1px solid #b9d3ef;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #edf4ff;
+  font-weight: 600;
+  white-space: nowrap;
+}
