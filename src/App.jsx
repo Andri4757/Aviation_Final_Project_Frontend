@@ -12,24 +12,49 @@ export default function App() {
   }
 
   return (
-    <div>
+    <div className="app-shell">
+
       <header className="site-header">
-        <div>
-          <h1>Aviation Arrivals & Departures</h1>
-          <p>Semester 4 Final Sprint</p>
+        <div className="brand">
+          <div className="brand-mark">✈</div>
+
+          <div>
+            <h1>Aviation Management System</h1>
+            <p>Arrivals • Departures • Airport Operations</p>
+          </div>
         </div>
+
         <nav>
-          <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>Flights</button>
-          <button className={page === 'admin' ? 'active' : ''} onClick={() => setPage('admin')}>Admin</button>
-          <button onClick={() => setCredentials(null)}>Logout</button>
+          <button
+            className={page === 'home' ? 'active' : ''}
+            onClick={() => setPage('home')}
+          >
+            ✈ Flights
+          </button>
+
+          <button
+            className={page === 'admin' ? 'active' : ''}
+            onClick={() => setPage('admin')}
+          >
+            ⚙ Admin
+          </button>
+
+          <button
+            className="logout-button"
+            onClick={() => setCredentials(null)}
+          >
+            Logout
+          </button>
         </nav>
       </header>
 
       <main className="container">
         {page === 'home'
           ? <HomePage credentials={credentials} />
-          : <AdminPage credentials={credentials} />}
+          : <AdminPage credentials={credentials} />
+        }
       </main>
+
     </div>
   )
 }
