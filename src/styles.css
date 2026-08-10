@@ -1,114 +1,698 @@
-+:root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #172033;
-  background: #eef3f8;
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+  --bg: #080a11;
+  --panel: rgba(10, 12, 22, 0.92);
+  --panel-light: rgba(18, 19, 31, 0.94);
+
+  --border: rgba(166, 55, 108, 0.45);
+
+  --text: #f7f7f8;
+  --muted: #b1b1ba;
+
+  --qatar: #7b1648;
+  --qatar-hover: #941d5a;
+  --pink: #ef4d8b;
+  --gold: #e4c17e;
+
+  --green: #65d394;
+  --red: #ff7f8b;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-button, input, select { font: inherit; }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+
+/* =========================
+   MAIN BACKGROUND
+========================= */
+
+.app-shell {
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      rgba(7, 7, 16, 0.35),
+      rgba(7, 7, 16, 0.72)
+    ),
+    url("/aviation-bg.jpg") center 42% / cover fixed no-repeat;
+}
+
+
+/* =========================
+   HEADER
+========================= */
 
 .site-header {
-  background: #10233f;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
+  min-height: 92px;
+  padding: 0 3%;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 20px;
+
+  background: rgba(5, 7, 15, 0.97);
+
+  border-bottom: 2px solid var(--qatar);
 }
 
-.site-header h1 { margin: 0; font-size: 1.7rem; }
-.site-header p { margin: 4px 0 0; opacity: 0.8; }
-.site-header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
-.container { width: min(1200px, 92%); margin: 24px auto 50px; }
-.card {
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  justify-self: start;
 }
 
-button {
-  border: 0;
-  border-radius: 6px;
-  padding: 9px 14px;
-  background: #1769aa;
-  color: white;
-  cursor: pointer;
-}
-button:hover { opacity: 0.9; }
-button.active { background: #0d8a67; }
-button.secondary { background: #667085; }
-button.danger { background: #b42318; }
+.brand-mark {
+  width: 52px;
+  height: 52px;
 
-.login-page {
-  min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #10233f, #1769aa);
-}
-.login-card { width: min(420px, 100%); }
-.login-card input { width: 100%; margin: 6px 0 16px; }
 
-input, select {
-  width: 100%;
-  border: 1px solid #c8d0da;
-  border-radius: 6px;
-  padding: 9px 10px;
-  background: white;
+  background: var(--qatar);
+  color: white;
+
+  border-radius: 8px;
+
+  font-size: 24px;
 }
+
+.site-header h1 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.site-header p {
+  margin: 3px 0 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================
+   CENTER MENU
+========================= */
+
+.site-header nav {
+  grid-column: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 3px;
+
+  background: rgba(12, 12, 22, 0.95);
+
+  border: 1px solid rgba(150, 48, 98, 0.55);
+  border-radius: 10px;
+}
+
+.site-header nav button {
+  min-width: 110px;
+  min-height: 48px;
+
+  padding: 0 22px;
+
+  background: transparent;
+  color: white;
+
+  border: 0;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition: 0.18s;
+}
+
+.site-header nav button:hover {
+  background: rgba(123, 22, 72, 0.35);
+}
+
+.site-header nav button.active {
+  background: var(--qatar);
+  color: white;
+}
+
+.site-header nav button:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================
+   PAGE WIDTH
+========================= */
+
+.container {
+  width: min(1450px, 94%);
+  margin: 52px auto 45px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  margin-bottom: 20px;
+  padding: 24px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.32);
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+.card h2 {
+  font-size: 21px;
+}
+
+.card h3 {
+  font-size: 17px;
+}
+
+
+/* =========================
+   AIRPORT HERO
+========================= */
 
 .airport-selector {
+  min-height: 260px;
+
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 420px);
+  grid-template-columns: 1fr 420px;
   align-items: center;
-  gap: 20px;
+
+  gap: 40px;
+
+  background: transparent;
+
+  border: 0;
+  box-shadow: none;
+
+  padding: 28px 8px;
 }
+
+.airport-selector h2 {
+  margin-bottom: 8px;
+
+  font-size: 46px;
+  font-weight: 700;
+
+  letter-spacing: -0.03em;
+}
+
+.airport-selector h3 {
+  color: var(--gold);
+
+  font-size: 25px;
+}
+
+.airport-selector p {
+  color: #eeeeef;
+
+  font-size: 16px;
+}
+
+.airport-selector select {
+  min-height: 58px;
+
+  font-size: 16px;
+
+  background: rgba(8, 9, 18, 0.88);
+
+  border: 1px solid var(--qatar);
+}
+
+
+/* =========================
+   TWO COLUMNS
+========================= */
 
 .two-column {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+
+  gap: 26px;
 }
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 650px; }
-th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
-th { background: #f7f9fc; }
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  min-height: 40px;
+  padding: 0 15px;
+
+  background: #191c27;
+  color: white;
+
+  border: 1px solid #343743;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  transition: 0.18s;
+}
+
+button:hover {
+  background: #262a36;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.primary,
+.login-card button {
+  background: var(--qatar);
+  color: white;
+
+  border-color: var(--qatar);
+
+  font-weight: 600;
+}
+
+button.primary:hover,
+.login-card button:hover {
+  background: var(--qatar-hover);
+}
+
+button.danger {
+  background: #301820;
+
+  color: var(--red);
+
+  border-color: #633141;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 13px;
+
+  background: rgba(9, 11, 19, 0.95);
+  color: white;
+
+  border: 1px solid #343744;
+  border-radius: 7px;
+
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--qatar);
+}
+
+select option {
+  background: #11141d;
+}
+
+
+/* =========================
+   FORMS
+========================= */
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-template-columns: repeat(3, 1fr);
+
   gap: 14px;
-  margin-bottom: 16px;
-}
-.form-grid label { display: grid; gap: 6px; font-weight: 600; }
-.button-row { display: flex; gap: 8px; }
-.button-row.wrap { flex-wrap: wrap; }
-.actions { display: flex; gap: 6px; }
-.error { color: #b42318; font-weight: 600; }
-
-@media (max-width: 850px) {
-  .site-header, .airport-selector { grid-template-columns: 1fr; display: grid; }
-  .two-column, .form-grid { grid-template-columns: 1fr; }
+  margin-bottom: 18px;
 }
 
-.info-message {
-  background: #e8f1fb;
-  border: 1px solid #b9d3ef;
+.form-grid label {
+  display: grid;
+  gap: 6px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.button-row,
+.actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.button-row.wrap {
+  flex-wrap: wrap;
+}
+
+.actions button {
+  min-height: 34px;
+
+  padding: 0 10px;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   FLIGHT TABLE
+========================= */
+
+.table-wrap {
+  overflow-x: auto;
+
+  background: rgba(8, 10, 19, 0.5);
+
+  border: 0;
   border-radius: 8px;
-  padding: 10px 12px;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px 14px;
+
+  text-align: left;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+th {
+  color: #d0d0d5;
+
+  background: transparent;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+}
+
+td {
+  color: white;
+
+  font-size: 14px;
+}
+
+tbody tr {
+  transition: 0.16s;
+}
+
+tbody tr:hover {
+  background: rgba(123, 22, 72, 0.14);
 }
 
 .status-badge {
   display: inline-block;
-  border-radius: 999px;
-  padding: 4px 9px;
-  background: #edf4ff;
+
+  padding: 5px 9px;
+
+  background: #123722;
+  color: var(--green);
+
+  border-radius: 4px;
+
+  font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
+}
+
+
+/* =========================
+   ARRIVALS / DEPARTURES
+========================= */
+
+.two-column .card {
+  border-color: rgba(140, 38, 87, 0.55);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(10, 11, 21, 0.96),
+      rgba(18, 15, 27, 0.94)
+    );
+}
+
+.two-column .card h2,
+.two-column .card h3 {
+  color: var(--pink);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================
+   ADMIN
+========================= */
+
+.admin-section {
+  margin-bottom: 22px;
+}
+
+.admin-section h2 {
+  padding-bottom: 12px;
+
+  color: var(--pink);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.info-message,
+.error {
+  margin: 10px 0;
+  padding: 11px 13px;
+
+  border-radius: 7px;
+}
+
+.info-message {
+  background: #15263a;
+  color: #8cc7ff;
+}
+
+.error {
+  background: #35171d;
+  color: #ff929b;
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+.login-page {
+  min-height: 100vh;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      rgba(5, 5, 12, 0.25),
+      rgba(5, 5, 12, 0.62)
+    ),
+    url("/aviation-bg.jpg") center 42% / cover no-repeat;
+}
+
+.login-card {
+  width: min(390px, 92%);
+
+  padding: 32px;
+
+  background: rgba(8, 10, 18, 0.94);
+
+  border: 1px solid rgba(150, 44, 95, 0.60);
+  border-top: 3px solid var(--qatar);
+
+  border-radius: 10px;
+
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+}
+
+.login-card h1,
+.login-card h2 {
+  margin-top: 0;
+
+  text-align: center;
+}
+
+.login-card p {
+  text-align: center;
+
+  color: var(--muted);
+}
+
+.login-card label {
+  color: var(--muted);
+}
+
+.login-card input {
+  margin: 6px 0 15px;
+}
+
+.login-card button {
+  width: 100%;
+
+  min-height: 46px;
+
+  margin-top: 6px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+  .site-header {
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px;
+  }
+
+  .site-header nav {
+    width: 100%;
+  }
+
+  .site-header nav button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .airport-selector {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+  }
+
+  .airport-selector h2 {
+    font-size: 34px;
+  }
+
+  .two-column,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .container {
+    width: 94%;
+
+    margin-top: 22px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .airport-selector h2 {
+    font-size: 30px;
+  }
+}
+/* =========================
+   AIRLINE LOGOS
+========================= */
+
+.flight-airline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.airline-logo-wrap {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #ffffff;
+  border-radius: 50%;
+
+  overflow: hidden;
+}
+
+.airline-logo-wrap img {
+  position: absolute;
+
+  width: 28px;
+  height: 28px;
+
+  object-fit: contain;
+}
+
+.airline-logo-code {
+  color: #662046;
+
+  font-size: 9px;
+  font-weight: 700;
 }
