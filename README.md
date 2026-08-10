@@ -129,3 +129,6 @@ git push -u origin feature/react-airport-selector
 ```
 
 Open a Pull Request, request another team member's review, verify the GitHub Action passes, then merge.
+ 
+## AWS Deployment 
+Front End: http://107.22.99.237
